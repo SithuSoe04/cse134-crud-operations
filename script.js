@@ -4,18 +4,14 @@ const REMOTE_URL = 'https://api.jsonbin.io/v3/b/69315668d0ea881f40122451';
 const projectsContainer = document.querySelector('.projects');
 const statusMessage = document.getElementById('statusMessage');
 
-// --- 1. SETUP BUTTONS & LAYOUT ---
-// We grab the existing buttons to inject the new one beside them
 const loadRemoteBtn = document.getElementById('loadRemote');
 const buttonsContainer = loadRemoteBtn.parentNode;
 
-// Force the container to use Flexbox so we can push the button to the right
 buttonsContainer.style.display = 'flex';
 buttonsContainer.style.alignItems = 'center';
-buttonsContainer.style.flexWrap = 'wrap'; // Good for mobile responsiveness
+buttonsContainer.style.flexWrap = 'wrap'; 
 buttonsContainer.style.gap = '10px';
 
-// Create the "Add New Project" button
 const addProjectBtn = document.createElement('button');
 addProjectBtn.textContent = '+ Add New Project';
 addProjectBtn.style.cssText = `
@@ -32,14 +28,10 @@ addProjectBtn.style.cssText = `
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 `;
 
-// Add event listener to the new button
 addProjectBtn.addEventListener('click', showCreateForm);
 
-// Add the button to the DOM
 buttonsContainer.appendChild(addProjectBtn);
 
-
-// --- 2. RENDER FUNCTION (Cleaned) ---
 function renderProjects(projects) {
     projectsContainer.innerHTML = '';
     
@@ -70,7 +62,6 @@ function renderProjects(projects) {
             }
         }
 
-        // Add edit and delete buttons
         const actionButtons = document.createElement('div');
         actionButtons.style.cssText = 'position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.5rem; z-index: 10;';
         actionButtons.innerHTML = `
@@ -83,8 +74,6 @@ function renderProjects(projects) {
         projectsContainer.appendChild(wrapper);
     });
 }
-
-// --- 3. DATA HANDLERS ---
 
 const sampleLocalData = [
   {
@@ -129,17 +118,13 @@ const sampleLocalData = [
   }
 ];
 
-// Initialize Local Storage
 if (!localStorage.getItem(PROJECTS_LOCAL_STORAGE_KEY)) {
     localStorage.setItem(PROJECTS_LOCAL_STORAGE_KEY, JSON.stringify(sampleLocalData));
 } 
 
-// Load Local Button Listener
 document.getElementById('loadLocal').addEventListener('click', () => {
     statusMessage.textContent = 'Loading local data...';
     statusMessage.style.display = 'block';
-
-    // REVEAL THE ADD BUTTON
     addProjectBtn.style.display = 'block'; 
 
     try {
@@ -160,12 +145,9 @@ document.getElementById('loadLocal').addEventListener('click', () => {
     }
 });
 
-// Load Remote Button Listener
 loadRemoteBtn.addEventListener('click', async () => {
     statusMessage.textContent = 'Loading remote data...';
     statusMessage.style.display = 'block';
-
-    // REVEAL THE ADD BUTTON
     addProjectBtn.style.display = 'block';
 
     try {
@@ -194,9 +176,6 @@ loadRemoteBtn.addEventListener('click', async () => {
     }
 });
 
-// --- 4. CREATE / UPDATE / DELETE OPERATIONS ---
-
-// CREATE - Show form
 function showCreateForm() {
     createModal('Create New Project', {
         title: '',
@@ -208,7 +187,6 @@ function showCreateForm() {
         'link-text': 'View Project',
         description: ''
     }, (formData) => {
-        // We always save to Local Storage in this demo architecture
         let projects = [];
         try {
             projects = JSON.parse(localStorage.getItem(PROJECTS_LOCAL_STORAGE_KEY)) || [];
@@ -222,7 +200,6 @@ function showCreateForm() {
     });
 }
 
-// UPDATE - Show form
 window.editProject = function(index) {
     const projects = JSON.parse(localStorage.getItem(PROJECTS_LOCAL_STORAGE_KEY));
     if(!projects) return;
@@ -237,7 +214,6 @@ window.editProject = function(index) {
     });
 };
 
-// DELETE
 window.deleteProject = function(index) {
     if (!confirm('Are you sure you want to delete this project? This action cannot be undone.')) {
         return;
@@ -250,8 +226,6 @@ window.deleteProject = function(index) {
     renderProjects(projects);
     showNotification(`Project "${deletedTitle}" deleted successfully!`, 'success');
 };
-
-// --- 5. HELPERS (Modal & Notifications) ---
 
 function createModal(title, initialData, onSave) {
     const overlay = document.createElement('div');
