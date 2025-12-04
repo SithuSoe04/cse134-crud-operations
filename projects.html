@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    const t = localStorage.getItem('theme');
+    if (t === 'light') document.documentElement.classList.add('light-mode');
+  </script>
+  <title>Projects | Sithu Soe</title>
+</head>
+<body>
+  <header>
+    <nav class="site-nav">
+      <div class="nav-left">
+        <a href="index.html">SS</a>
+      </div>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="hamburger" aria-label="Toggle menu"></label>
+      <ul class="nav-right">
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <div class="controls" style="max-width: 950px; margin: 2rem auto 0; padding: 0 1.5rem; display: flex; gap: 1rem;">
+    <button id="loadLocal" style="padding: 0.75rem 1.25rem; font-weight: 600; cursor: pointer; border-radius: 0.75rem; background-color: var(--dark-blue); color: white; border: none; transition: background 0.2s ease, transform 0.2s ease;">Load Local</button>
+    <button id="loadRemote" style="padding: 0.75rem 1.25rem; font-weight: 600; cursor: pointer; border-radius: 0.75rem; background-color: var(--dark-blue); color: white; border: none; transition: background 0.2s ease, transform 0.2s ease;">Load Remote</button>
+  </div>
+
+  <main class="projects">
+    <p id="statusMessage" style="grid-column: 1 / -1; text-align: center; color: var(--muted);">Click a button to load projects.</p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Sithu Soe. All rights reserved.</p>
+  </footer>
+
+  <script src="project-card.js"></script>
+  <script src="theme-toggle.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
